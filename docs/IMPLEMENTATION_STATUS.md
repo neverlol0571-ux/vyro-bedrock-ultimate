@@ -6,6 +6,7 @@
 - Off-hand totem detection; movement and supported status effects refresh while equipped.
 - Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
 - Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
+- Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second.
 - CI syntax checks, unit tests and one .mcaddon package output.
 ## Trade system limitations
