@@ -1,12 +1,13 @@
-# Implementation status · 0.1.4
+# Implementation status · 0.1.5
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
 - Totem settings are stored as an ItemStack dynamic property on the Totem of Undying; settings travel with that item.
 - Off-hand totem detection; movement and supported status effects refresh while equipped.
 - Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
+- Trader registration now saves the villager's previous name tag. The management menu can unregister a trader, restore that name tag, and clear its VYRO offer and marker properties.
 - Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
-- Trade payment now uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails after payment is removed, the script attempts to restore every inventory slot before reporting a cancelled trade.
+- Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails, the code attempts to remove any spawned remainder and restore the inventory snapshot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second.
 - CI syntax checks, unit tests and one .mcaddon package output.
