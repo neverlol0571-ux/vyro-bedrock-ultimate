@@ -1,16 +1,23 @@
-# Implementation status · 0.1.2
+# Implementation status · 0.1.3
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
-- Totem settings are stored as an ItemStack dynamic property on the non-stackable Totem of Undying, so settings travel with that item between inventories and players. A short lore summary is added.
-- Off-hand totem detection reads the settings from that exact item.
-- Supported status effects are refreshed every 10 ticks; movement speed is adjusted using the movement component and restored when the totem leaves the off-hand.
-- CI syntax checks, utility tests and one .mcaddon package output.
-## Not complete / known limits
-- Exact unnamespaced /menu2, /mune1, /mune3: Bedrock custom commands require namespace; actual commands are /vyro:menu2, /vyro:mune1, /vyro:mune3.
-- Custom villager offers, inventory drag/drop trade slots, standard trading UI replacement, unlimited offer execution and full offer persistence. Current UI only marks a nearby villager.
-- Native enchantment level 255 for all enchantments; the engine can reject levels above each enchantment's supported maximum and incompatible combinations.
-- True native attribute modifiers for armor, toughness and knockback resistance. Armor/toughness are currently approximated with Resistance; knockback is stored but not applied. Negative speed is mapped to Slowness; other negative stats are saved but not yet mapped to exact native attributes.
-- Per-item totem configuration is implemented for non-stackable Totems of Undying; runtime validation on Bedrock clients is still required.
+- Totem settings are stored as an ItemStack dynamic property on the Totem of Undying; settings travel with that item.
+- Off-hand totem detection; movement and supported status effects refresh while equipped.
+- Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
+- Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
+- Players open a marked trader with two crouching interactions within one second.
+- CI syntax checks, unit tests and one .mcaddon package output.
+## Trade system limitations
+- The editor uses inventory-slot dropdowns, not true drag-and-drop trade slots. The standard vanilla trading screen is not replaced; the custom VYRO form is used.
+- To avoid enabling trade in combat equipment, the current trade item catalog is limited to building, farming, food and basic resource items. It does not accept weapons, armor or tools.
+- Item metadata/enchantments are not copied in offers; only the listed item type and stack quantity are stored.
+- Vanilla villager behavior may still compete with the scripted interaction. This requires in-game runtime validation.
+- Dynamic-property storage is finite; no unlimited capacity guarantee is made.
+## Other known limits
+- Exact unnamespaced /menu2, /mune1, /mune3: actual commands are /vyro:menu2, /vyro:mune1, /vyro:mune3.
+- Native enchantment level 255 for all enchantments is not guaranteed; engine limits and compatibility apply.
+- True native attribute modifiers for armor, toughness and knockback resistance are incomplete; some values remain approximations.
+- Runtime testing on Bedrock clients and cross-platform validation remain necessary.
 ## Compatibility
 Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does not replace actual game testing.
