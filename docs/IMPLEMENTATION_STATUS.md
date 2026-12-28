@@ -1,4 +1,4 @@
-# Implementation status · 0.1.3
+# Implementation status · 0.1.4
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -6,6 +6,7 @@
 - Off-hand totem detection; movement and supported status effects refresh while equipped.
 - Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
 - Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
+- Trade payment now uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails after payment is removed, the script attempts to restore every inventory slot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second.
 - CI syntax checks, unit tests and one .mcaddon package output.
@@ -18,7 +19,7 @@
 ## Other known limits
 - Exact unnamespaced /menu2, /mune1, /mune3: actual commands are /vyro:menu2, /vyro:mune1, /vyro:mune3.
 - Native enchantment level 255 for all enchantments is not guaranteed; engine limits and compatibility apply.
-- True native attribute modifiers for armor, toughness and knockback resistance are incomplete; some values remain approximations.
+- True native attribute modifiers for armor, toughness and knockback resistance are incomplete; armor/toughness are still approximated with Resistance. The knockback setting is stored and shown in lore but is not yet applied. Positive speed is adjusted through the movement component; negative speed uses Slowness without also forcing movement speed toward zero.
 - Runtime testing on Bedrock clients and cross-platform validation remain necessary.
 ## Compatibility
 Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does not replace actual game testing.

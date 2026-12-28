@@ -10,10 +10,11 @@ export function isAllowedTradeItem(id){return typeof id==="string"&&ALLOWED.has(
 export function normalizeTradeOffer(input){if(!input||!isAllowedTradeItem(input.paymentId)||!isAllowedTradeItem(input.rewardId))return null;const paymentCount=Number(input.paymentCount),rewardCount=Number(input.rewardCount);if(!Number.isInteger(paymentCount)||paymentCount<1||paymentCount>64||!Number.isInteger(rewardCount)||rewardCount<1||rewardCount>64)return null;return {paymentId:input.paymentId,paymentCount,rewardId:input.rewardId,rewardCount};}
 export function parseTradeOffers(value){if(typeof value!=="string"||!value)return [];try{const parsed=JSON.parse(value);if(!Array.isArray(parsed))return [];return parsed.map(normalizeTradeOffer).filter(Boolean);}catch{return [];}}
 export function serializeTradeOffers(offers){return JSON.stringify((Array.isArray(offers)?offers:[]).map(normalizeTradeOffer).filter(Boolean));}
+export function planItemRemoval(stacks,typeId,amount){if(!Array.isArray(stacks)||typeof typeId!=="string"||!Number.isInteger(amount)||amount<1)return null;let left=amount;const plan=[];for(let i=stacks.length-1;i>=0&&left>0;i--){const stack=stacks[i];if(stack?.typeId!==typeId||!Number.isInteger(stack.amount)||stack.amount<=0)continue;const take=Math.min(left,stack.amount);plan.push({slot:stack.slot??i,take,remaining:stack.amount-take});left-=take;}return left===0?plan:null;}
 export function parseMagnitude(value){const n=Number.parseInt(String(value),10);return Number.isFinite(n)?Math.max(-30,Math.min(30,n)):0;}
 export function sanitizeTotemConfig(input={}){const out={};for(const [key] of TOTEM_FIELDS)out[key]=parseMagnitude(input[key]??TOTEM_DEFAULTS[key]??0);return out;}
 export function serializeTotemConfig(input){return JSON.stringify(sanitizeTotemConfig(input));}
 export function deserializeTotemConfig(value){if(typeof value!=="string"||!value)return {...TOTEM_DEFAULTS};try{return sanitizeTotemConfig(JSON.parse(value));}catch{return {...TOTEM_DEFAULTS};}}
 export function isTotem(id){return id==="minecraft:totem_of_undying";}
 export function getEnchantLevel(value,max=255){const n=Number.parseInt(String(value),10);return Number.isInteger(n)&&n>=1&&n<=max?n:null;}
-export function totemLore(config){return ["§5VYRO · Настроенный тотем",...TOTEM_FIELDS.slice(0,5).map(([key,label])=>`§7${label}: §f${config[key]}`)];}
+export function totemLore(config){return ["§5VYRO · Настроенный тотем",...TOTEM_FIELDS.map(([key,label])=>`§7${label}: §f${config[key]}`)];}
