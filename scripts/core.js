@@ -18,3 +18,5 @@ export function deserializeTotemConfig(value){if(typeof value!=="string"||!value
 export function isTotem(id){return id==="minecraft:totem_of_undying";}
 export function getEnchantLevel(value,max=255){const n=Number.parseInt(String(value),10);return Number.isInteger(n)&&n>=1&&n<=max?n:null;}
 export function totemLore(config){return ["§5VYRO · Настроенный тотем",...TOTEM_FIELDS.map(([key,label])=>`§7${label}: §f${config[key]}`)];}
+
+export function isWithinTickWindow(now,then,window=2){return Number.isInteger(now)&&Number.isInteger(then)&&Number.isInteger(window)&&window>=0&&now>=then&&now-then<=window;}

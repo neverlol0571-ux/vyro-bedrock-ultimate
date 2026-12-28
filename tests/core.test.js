@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {parseMagnitude,sanitizeTotemConfig,isTotem,getEnchantLevel,serializeTotemConfig,deserializeTotemConfig,totemLore,TOTEM_FIELDS,planItemRemoval,isAllowedTradeItem,normalizeTradeOffer,parseTradeOffers,serializeTradeOffers} from "../scripts/core.js";
+import test from "node:test";import assert from "node:assert/strict";import {parseMagnitude,sanitizeTotemConfig,isTotem,getEnchantLevel,serializeTotemConfig,deserializeTotemConfig,totemLore,TOTEM_FIELDS,planItemRemoval,isAllowedTradeItem,normalizeTradeOffer,parseTradeOffers,serializeTradeOffers,isWithinTickWindow} from "../scripts/core.js";
 test("magnitudes clamp",()=>{assert.equal(parseMagnitude("42"),30);assert.equal(parseMagnitude("-42"),-30);assert.equal(parseMagnitude("x"),0);});
 test("totem config normalizes",()=>{const c=sanitizeTotemConfig({speed:-12,armor:999});assert.equal(c.speed,-12);assert.equal(c.armor,30);assert.equal(c.regeneration,10);assert.equal(c.health,2);});
 test("totem config round trips",()=>{const source={speed:-12,armor:8,regeneration:4};assert.deepEqual(deserializeTotemConfig(serializeTotemConfig(source)),sanitizeTotemConfig(source));});
@@ -13,3 +13,5 @@ test("trade offer storage round trips",()=>{const offers=[{paymentId:"minecraft:
 test("trade removal plan spans slots without mutating inventory",()=>{const stacks=[{slot:0,typeId:"minecraft:emerald",amount:2},{slot:1,typeId:"minecraft:bread",amount:4},{slot:2,typeId:"minecraft:emerald",amount:3}];assert.deepEqual(planItemRemoval(stacks,"minecraft:emerald",4),[{slot:2,take:3,remaining:0},{slot:0,take:1,remaining:1}]);assert.equal(stacks[0].amount,2);});
 test("trade removal plan rejects insufficient payment",()=>{assert.equal(planItemRemoval([{slot:0,typeId:"minecraft:emerald",amount:2}],"minecraft:emerald",3),null);assert.equal(planItemRemoval([],"minecraft:emerald",0),null);});
 test("totem lore lists every configurable field",()=>{const c=sanitizeTotemConfig({});assert.equal(totemLore(c).length,TOTEM_FIELDS.length+1);});
+
+test("trader interaction window uses interval ticks and rejects expired or reversed timestamps",()=>{assert.equal(isWithinTickWindow(12,10,2),true);assert.equal(isWithinTickWindow(13,10,2),false);assert.equal(isWithinTickWindow(9,10,2),false);assert.equal(isWithinTickWindow(10,10,0),true);});

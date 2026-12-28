@@ -1,4 +1,4 @@
-# Implementation status · 0.1.5
+# Implementation status · 0.1.6
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -9,7 +9,7 @@
 - Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
 - Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails, the code attempts to remove any spawned remainder and restore the inventory snapshot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
-- Players open a marked trader with two crouching interactions within one second.
+- Players open a marked trader with two crouching interactions within one second. The one-second window is measured in 10-tick scheduler intervals, and expired player-villager interaction entries are periodically removed to keep the cache bounded.
 - CI syntax checks, unit tests and one .mcaddon package output.
 ## Trade system limitations
 - The editor uses inventory-slot dropdowns, not true drag-and-drop trade slots. The standard vanilla trading screen is not replaced; the custom VYRO form is used.
@@ -24,3 +24,8 @@
 - Runtime testing on Bedrock clients and cross-platform validation remain necessary.
 ## Compatibility
 Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does not replace actual game testing.
+
+## 0.1.6 interaction reliability
+- Corrected the repeated-interaction window: the scheduler increments its counter once per 10 game ticks, so the accepted difference is now at most two scheduler intervals (20 game ticks / approximately one second), not twenty intervals.
+- Stale interaction-cache entries are removed during the scheduled tick, preventing one-off interactions from accumulating indefinitely.
+- Added pure unit coverage for valid, expired, reversed and zero-length tick windows.
