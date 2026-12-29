@@ -1,4 +1,4 @@
-# Implementation status · 0.1.15
+# Implementation status · 0.1.17
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -93,3 +93,10 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Corrected the header, data module and script module manifest versions to 0.1.16; all three must remain in sync with package.json.
 - Updated README target versions to match min_engine_version 1.26.70 and the pinned Script API dependencies 2.12.0 / UI API 2.4.0.
 - Static audit found that 0.1.15 had stale module version fields despite a successful CI build; this is corrected in this pass.
+
+
+## 0.1.17 editor consistency and stale inventory protection
+- Synchronized the package version, manifest header and both manifest module versions, and the in-game information panel to 0.1.17.
+- The trader offer editor now captures a full item-state stamp for each eligible inventory slot before opening the asynchronous form. On submission it compares the current slot contents against the captured stamp, including item type, stack amount, custom name, lore and VYRO totem configuration. A changed stack is rejected even when its item type remains the same.
+- This prevents saving an offer against a slot whose stack was modified while the operator form was open. It does not lock inventory slots while the form is displayed; it safely detects changes at submission time.
+- README feature status was aligned with the actual implemented trader and totem foundation.

@@ -25,7 +25,7 @@ npm run build
 Output: `dist/VYRO_Ultimate_Bedrock.mcaddon`.
 
 ## Important feature status
-This repository is under active development. The initial foundation does not yet implement the complete custom-villager trade system, true inventory drag-and-drop slots, full attribute modifiers, or guaranteed native enchantment levels up to 255. See [implementation status](docs/IMPLEMENTATION_STATUS.md) for precise limitations.
+This repository is under active development. The custom villager trade system and configurable utility totems are implemented, with the limitations documented in [implementation status](docs/IMPLEMENTATION_STATUS.md). The editor uses inventory-slot dropdowns rather than drag-and-drop; some totem attributes are approximated because the stable Script API does not expose all native modifiers; Minecraft controls actual enchantment compatibility and maximum levels.
 
 ## License
 All rights reserved unless a license is added explicitly.
