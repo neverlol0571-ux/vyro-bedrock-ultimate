@@ -1,4 +1,4 @@
-# Implementation status · 0.1.18
+# Implementation status · 0.1.19
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -106,3 +106,11 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Item-state serialization now returns an unavailable marker when an item cannot be inspected; it no longer converts inspection failures into an ordinary empty string that could compare equal to another failed inspection.
 - Held-item UI actions, trader-offer editor submissions and inventory rollback verification now require valid, matching item-state stamps. If either the captured or current stamp cannot be read, the operation is rejected or restoration is reported as unverified.
 - Added pure tests for valid, mismatched and unavailable item stamps.
+
+
+## 0.1.19 item signature and enchantment eligibility
+- Item-state signatures now include the current enchantment list (type and level) and durability damage, in addition to type, stack amount, custom name, lore and VYRO totem configuration. If reading any part fails, signature capture returns unavailable and the existing fail-closed checks reject the operation.
+- Corrected the in-game information panel to display 0.1.19.
+- Removed curses and Thorns from the utility enchantment catalog. The menu now shows only enchantments that the held item actually accepts; it no longer falls back to a misleading generic list when no compatible enchantments are found.
+- Items without the enchantment component or without a compatible VYRO enchantment now receive a clear message without opening an unusable form.
+- The item signature uses the stable ItemEnchantableComponent getEnchantments API; Bedrock runtime validation remains outstanding.
