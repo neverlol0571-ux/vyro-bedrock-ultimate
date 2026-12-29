@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {parseMagnitude,sanitizeTotemConfig,isTotem,getEnchantLevel,serializeTotemConfig,deserializeTotemConfig,totemLore,TOTEM_FIELDS,planItemRemoval,isAllowedTradeItem,normalizeTradeOffer,parseTradeOffers,serializeTradeOffers,isWithinTickWindow} from "../scripts/core.js";
+import test from "node:test";import assert from "node:assert/strict";import {parseMagnitude,sanitizeTotemConfig,isTotem,getEnchantLevel,serializeTotemConfig,deserializeTotemConfig,totemLore,TOTEM_FIELDS,planItemRemoval,isAllowedTradeItem,normalizeTradeOffer,parseTradeOffers,serializeTradeOffers,isWithinTickWindow,isTradeOfferAvailable} from "../scripts/core.js";
 test("magnitudes clamp",()=>{assert.equal(parseMagnitude("42"),30);assert.equal(parseMagnitude("-42"),-30);assert.equal(parseMagnitude("x"),0);});
 test("totem config normalizes",()=>{const c=sanitizeTotemConfig({speed:-12,armor:999});assert.equal(c.speed,-12);assert.equal(c.armor,30);assert.equal(c.regeneration,10);assert.equal(c.health,2);});
 test("totem config round trips",()=>{const source={speed:-12,armor:8,regeneration:4};assert.deepEqual(deserializeTotemConfig(serializeTotemConfig(source)),sanitizeTotemConfig(source));});
@@ -15,3 +15,5 @@ test("trade removal plan rejects insufficient payment",()=>{assert.equal(planIte
 test("totem lore lists every configurable field",()=>{const c=sanitizeTotemConfig({});assert.equal(totemLore(c).length,TOTEM_FIELDS.length+1);});
 
 test("trader interaction window uses interval ticks and rejects expired or reversed timestamps",()=>{assert.equal(isWithinTickWindow(12,10,2),true);assert.equal(isWithinTickWindow(13,10,2),false);assert.equal(isWithinTickWindow(9,10,2),false);assert.equal(isWithinTickWindow(10,10,0),true);});
+
+test("trade selection must still exist on an active trader",()=>{const offer={paymentId:"minecraft:emerald",paymentCount:2,rewardId:"minecraft:bread",rewardCount:4};assert.equal(isTradeOfferAvailable(true,[offer],offer),true);assert.equal(isTradeOfferAvailable(false,[offer],offer),false);assert.equal(isTradeOfferAvailable(true,[],offer),false);assert.equal(isTradeOfferAvailable(true,[{...offer,rewardCount:5}],offer),false);assert.equal(isTradeOfferAvailable(true,[offer],{...offer,paymentCount:0}),false);});

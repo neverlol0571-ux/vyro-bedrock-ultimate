@@ -1,4 +1,4 @@
-# Implementation status · 0.1.6
+# Implementation status · 0.1.7
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -25,7 +25,13 @@
 ## Compatibility
 Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does not replace actual game testing.
 
-## 0.1.6 interaction reliability
+## 0.1.7 interaction reliability
 - Corrected the repeated-interaction window: the scheduler increments its counter once per 10 game ticks, so the accepted difference is now at most two scheduler intervals (20 game ticks / approximately one second), not twenty intervals.
 - Stale interaction-cache entries are removed during the scheduled tick, preventing one-off interactions from accumulating indefinitely.
 - Added pure unit coverage for valid, expired, reversed and zero-length tick windows.
+
+
+## 0.1.7 trade transaction hardening
+- Before charging the player, the script verifies that the villager entity is still valid, remains registered, and still contains the exact selected offer. Stale forms cannot execute removed or changed offers.
+- Reward delivery no longer drops overflow into the world. The inventory is snapshotted, payment is removed, and the complete reward must fit; otherwise the operation aborts and attempts to restore the snapshot.
+- Rollback failures are reported distinctly instead of being silently presented as a successful restoration. This reduces item-loss/duplication risk, but engine/runtime failures still require in-game testing.
