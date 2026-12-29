@@ -4,53 +4,29 @@
     "name": "VYRO Ultimate Bedrock",
     "description": "Persistent resource trading and configurable utility totems.",
     "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e201",
-    "version": [
-      0,
-      1,
-      25
-    ],
-    "min_engine_version": [
-      1,
-      26,
-      70
-    ]
+    "version": [0, 1, 26],
+    "min_engine_version": [1, 26, 70]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e202",
-      "version": [
-        0,
-        1,
-        24
-      ]
+      "version": [0, 1, 26]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e203",
-      "version": [
-        0,
-        1,
-        24
-      ],
+      "version": [0, 1, 26],
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
-    {
-      "module_name": "@minecraft/server",
-      "version": "2.12.0"
-    },
-    {
-      "module_name": "@minecraft/server-ui",
-      "version": "2.4.0"
-    }
+    { "module_name": "@minecraft/server", "version": "2.12.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.4.0" }
   ],
   "metadata": {
-    "authors": [
-      "MineReal_Studio"
-    ],
+    "authors": ["MineReal_Studio"],
     "license": "UNLICENSED"
   }
 }
