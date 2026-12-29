@@ -1,4 +1,4 @@
-# Implementation status · 0.1.21
+# Implementation status · 0.1.22
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -128,4 +128,13 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Existing VYRO and legacy VYRO lore lines are replaced, while unrelated custom lore is preserved.
 - If the combined lore would exceed Bedrock's documented 20-line / 50-character-per-line limits, the edit is rejected before the totem is changed. This avoids a failed lore write after configuration work has begun.
 - Added regression tests for custom-lore preservation, legacy-line replacement, and both documented limits.
+- Runtime verification in Bedrock remains outstanding.
+
+
+## 0.1.22 transactional trader unregister
+- Unregister now captures the villager's original name and all three VYRO dynamic properties before modifying anything.
+- Offer data and the saved original-name property are cleared first; the restored name is written next; the trader marker is cleared last as the commit step.
+- Every successful write is verified. If any write or verification fails, the code attempts to restore the complete captured state and verifies the rollback.
+- The operator receives distinct messages for successful unregister, confirmed rollback, and an unconfirmed rollback.
+- Added tests for successful unregister, injected failures at each write stage, full rollback verification, and invalid input.
 - Runtime verification in Bedrock remains outstanding.

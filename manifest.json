@@ -4,7 +4,7 @@
     "name": "VYRO Ultimate Bedrock",
     "description": "Persistent resource trading and configurable utility totems.",
     "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e201",
-    "version": [0, 1, 21],
+    "version": [0, 1, 22],
     "min_engine_version": [
       1,
       26,
@@ -15,13 +15,13 @@
     {
       "type": "data",
       "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e202",
-      "version": [0, 1, 21]
+      "version": [0, 1, 22]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "f7c0d0e6-40b5-4e88-9a77-1b9cc0f4e203",
-      "version": [0, 1, 21],
+      "version": [0, 1, 22],
       "entry": "scripts/main.js"
     }
   ],
