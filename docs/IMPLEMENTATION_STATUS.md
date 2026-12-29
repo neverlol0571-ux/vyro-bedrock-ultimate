@@ -1,4 +1,4 @@
-# Implementation status · 0.1.10
+# Implementation status · 0.1.11
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -54,4 +54,8 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Extracted the positive totem movement calculation into a pure helper with finite-number validation and strict component-bound clamping.
 - The runtime now validates the saved baseline, safely handles missing/throwing movement components, and only clears the saved baseline after a successful restoration.
 - Added unit tests for normal scaling, upper/lower component limits, malformed values and invalid bounds.
+
+## 0.1.11 validation hardening
+- Corrected movement calculation tests to compare floating-point results with a small tolerance instead of requiring binary floating-point equality.
+- Totem config sanitization now treats null, arrays and primitive JSON values as invalid shapes and safely falls back to defaults; regression cases cover these inputs.
 - A player who rejoins without the totem is restored on the next active tick when the movement component is available. Bedrock runtime validation remains required.
