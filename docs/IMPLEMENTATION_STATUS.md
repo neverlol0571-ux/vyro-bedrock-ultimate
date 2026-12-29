@@ -1,4 +1,4 @@
-# Implementation status · 0.1.19
+# Implementation status · 0.1.20
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -114,3 +114,10 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Removed curses and Thorns from the utility enchantment catalog. The menu now shows only enchantments that the held item actually accepts; it no longer falls back to a misleading generic list when no compatible enchantments are found.
 - Items without the enchantment component or without a compatible VYRO enchantment now receive a clear message without opening an unusable form.
 - The item signature uses the stable ItemEnchantableComponent getEnchantments API; Bedrock runtime validation remains outstanding.
+
+
+## 0.1.20 expanded item-state verification
+- Item-state signatures now also include every item dynamic property, adventure-mode can-destroy/can-place-on restrictions, item tags, keep-on-death and lock mode, alongside enchantments, durability, lore, custom name, amount and type.
+- These fields are read through documented stable ItemStack APIs. Any failed read still invalidates the signature and blocks stale-form writes or marks rollback verification as unconfirmed.
+- Corrected the enchantment form description so it no longer claims a generic fallback list is shown.
+- Runtime verification in Bedrock remains outstanding.
