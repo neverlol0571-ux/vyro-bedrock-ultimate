@@ -1,4 +1,4 @@
-# Implementation status · 0.1.23
+# Implementation status · 0.1.24
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -6,7 +6,7 @@
 - Off-hand totem detection; movement and supported status effects refresh while equipped.
 - Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
 - Trader registration now saves the villager's previous name tag. The management menu can unregister a trader, restore that name tag, and clear its VYRO offer and marker properties.
-- Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
+- Offer data is stored on the villager in dynamic properties and survives normal world saves. Editor writes are transactional: the previous serialized offer data is captured, the new value is verified, and failed writes attempt a verified rollback. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
 - Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails or returns an overflow remainder, the code attempts to restore the full inventory snapshot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second. The one-second window is measured in 10-tick scheduler intervals, and expired player-villager interaction entries are periodically removed to keep the cache bounded.
