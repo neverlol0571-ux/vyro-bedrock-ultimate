@@ -22,7 +22,7 @@ npm install
 npm run check
 npm run build
 ```
-Output: `dist/VYRO_Ultimate_Bedrock.mcaddon`.
+Output: `dist/VYRO_Ultimate_Bedrock.mcaddon` (an outer archive containing `VYRO_Ultimate_Bedrock.mcpack`). The inner `.mcpack` is the behavior pack; the outer `.mcaddon` is the import bundle.
 
 ## Important feature status
 This repository is under active development. The custom villager trade system and configurable utility totems are implemented, with the limitations documented in [implementation status](docs/IMPLEMENTATION_STATUS.md). The editor uses inventory-slot dropdowns rather than drag-and-drop; some totem attributes are approximated because the stable Script API does not expose all native modifiers; the enchantment panel lists only compatible defensive and utility enchantments (excluding curses and Thorns), while Minecraft controls actual enchantment compatibility and maximum levels.

@@ -1,4 +1,4 @@
-# Implementation status · 0.1.24
+# Implementation status · 0.1.25
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -10,7 +10,7 @@
 - Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails or returns an overflow remainder, the code attempts to restore the full inventory snapshot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second. The one-second window is measured in 10-tick scheduler intervals, and expired player-villager interaction entries are periodically removed to keep the cache bounded.
-- CI syntax checks, unit tests and one .mcaddon package output.
+- CI syntax checks and unit tests; the build creates a `.mcpack` behavior pack with `manifest.json` at its root, then wraps that `.mcpack` inside the distributable `.mcaddon`. The build verifies both ZIP layers and the inner file list.
 ## Trade system limitations
 - The editor uses inventory-slot dropdowns, not true drag-and-drop trade slots. The standard vanilla trading screen is not replaced; the custom VYRO form is used.
 - To avoid enabling trade in combat equipment, the current trade item catalog is limited to building, farming, food and basic resource items. It does not accept weapons, armor or tools.
@@ -148,3 +148,8 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Any write or verification failure triggers restoration of the complete prior name/property state, with rollback verification.
 - Added tests for successful registration, re-registration preservation, injected failures at each write stage, and invalid input.
 - Runtime verification in Bedrock remains outstanding.
+
+
+## 0.1.25 package format correction
+- Corrected the distributable structure: the behavior pack is first packaged as a `.mcpack` with `manifest.json` and scripts at the pack root, then included as a nested `.mcpack` inside the outer `.mcaddon` archive.
+- Build-time checks now open both ZIP layers, verify their expected contents, and run CRC integrity checks. A successful CI build still does not replace import testing in Minecraft Bedrock.
