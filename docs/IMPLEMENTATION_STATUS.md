@@ -87,3 +87,9 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Updated the in-game information panel, package version, manifest header and both module versions to 0.1.15.
 - Corrected trade-system documentation to describe the actual rollback behavior: the implementation restores the pre-trade inventory snapshot; it does not separately remove a spawned remainder entity.
 - This is a metadata/documentation consistency pass. It does not replace Bedrock runtime validation.
+
+
+## 0.1.16 package audit
+- Corrected the header, data module and script module manifest versions to 0.1.16; all three must remain in sync with package.json.
+- Updated README target versions to match min_engine_version 1.26.70 and the pinned Script API dependencies 2.12.0 / UI API 2.4.0.
+- Static audit found that 0.1.15 had stale module version fields despite a successful CI build; this is corrected in this pass.
