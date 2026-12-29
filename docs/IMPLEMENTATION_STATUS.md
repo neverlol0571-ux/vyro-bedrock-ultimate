@@ -1,4 +1,4 @@
-# Implementation status · 0.1.17
+# Implementation status · 0.1.18
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -100,3 +100,9 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - The trader offer editor now captures a full item-state stamp for each eligible inventory slot before opening the asynchronous form. On submission it compares the current slot contents against the captured stamp, including item type, stack amount, custom name, lore and VYRO totem configuration. A changed stack is rejected even when its item type remains the same.
 - This prevents saving an offer against a slot whose stack was modified while the operator form was open. It does not lock inventory slots while the form is displayed; it safely detects changes at submission time.
 - README feature status was aligned with the actual implemented trader and totem foundation.
+
+
+## 0.1.18 fail-closed item-state validation
+- Item-state serialization now returns an unavailable marker when an item cannot be inspected; it no longer converts inspection failures into an ordinary empty string that could compare equal to another failed inspection.
+- Held-item UI actions, trader-offer editor submissions and inventory rollback verification now require valid, matching item-state stamps. If either the captured or current stamp cannot be read, the operation is rejected or restoration is reported as unverified.
+- Added pure tests for valid, mismatched and unavailable item stamps.
