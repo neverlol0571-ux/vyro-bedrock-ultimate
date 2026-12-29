@@ -1,4 +1,4 @@
-# Implementation status · 0.1.12
+# Implementation status · 0.1.13
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -64,3 +64,11 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Movement baseline persistence is now guarded: if saving the original movement value fails, the bonus is not applied; if restoring movement fails, the saved baseline is retained for retry.
 - Unexpected movement-component and dynamic-property exceptions are contained so they do not abort the player's remaining tick processing.
 - Corrected all manifest module versions to match the header and package version (0.1.12).
+
+
+## 0.1.13 trade transaction hardening
+- Inventory snapshot creation is now inside a pre-mutation guard. If reading or cloning any slot fails, the trade stops before charging the player.
+- Payment removal uses the already computed slot plan and verifies each slot immediately after mutation; any partial operation enters rollback.
+- Rollback writes fresh clones of the saved stacks and then reads every slot back to verify restoration, rather than treating successful setItem calls alone as proof.
+- Reward insertion errors and overflow still trigger rollback. If the restored inventory cannot be verified, the player receives an explicit critical warning to inspect their inventory.
+- This is best-effort transactional protection within Bedrock's inventory API; it is not a guarantee against engine-level failures or server interruption.
