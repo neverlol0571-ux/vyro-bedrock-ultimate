@@ -22,3 +22,5 @@ export function totemLore(config){return ["§5VYRO · Настроенный т�
 export function isWithinTickWindow(now,then,window=2){return Number.isInteger(now)&&Number.isInteger(then)&&Number.isInteger(window)&&window>=0&&now>=then&&now-then<=window;}
 
 export function isTradeOfferAvailable(isTrader,offers,selected){if(isTrader!==true||!Array.isArray(offers))return false;const target=normalizeTradeOffer(selected);if(!target)return false;return offers.some(value=>{const candidate=normalizeTradeOffer(value);return candidate&&candidate.paymentId===target.paymentId&&candidate.paymentCount===target.paymentCount&&candidate.rewardId===target.rewardId&&candidate.rewardCount===target.rewardCount;});}
+
+export function calculateMovementTarget(base,bonus,min,max){if(typeof base!=="number"||!Number.isFinite(base)||typeof bonus!=="number"||!Number.isFinite(bonus)||bonus<=0||bonus>30||typeof min!=="number"||!Number.isFinite(min)||typeof max!=="number"||!Number.isFinite(max)||min>max)return null;return Math.max(min,Math.min(max,base*(1+bonus/30)));}

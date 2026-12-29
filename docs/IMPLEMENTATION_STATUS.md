@@ -1,4 +1,4 @@
-# Implementation status · 0.1.9
+# Implementation status · 0.1.10
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -48,3 +48,10 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Trader management and trade menus now close safely if the villager is removed or unregistered while a form is open.
 - Totem and enchantment forms capture the selected inventory slot and an item-state signature; changes to the held item/slot while a form is open cancel the operation instead of writing to a stale slot reference.
 - These guards reduce stale-form and accidental-overwrite risks. Bedrock runtime behavior still requires in-game testing.
+
+
+## 0.1.10 movement modifier safety
+- Extracted the positive totem movement calculation into a pure helper with finite-number validation and strict component-bound clamping.
+- The runtime now validates the saved baseline, safely handles missing/throwing movement components, and only clears the saved baseline after a successful restoration.
+- Added unit tests for normal scaling, upper/lower component limits, malformed values and invalid bounds.
+- A player who rejoins without the totem is restored on the next active tick when the movement component is available. Bedrock runtime validation remains required.
