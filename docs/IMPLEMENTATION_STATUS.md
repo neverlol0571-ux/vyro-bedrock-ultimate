@@ -1,4 +1,4 @@
-# Implementation status · 0.1.20
+# Implementation status · 0.1.21
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -120,4 +120,12 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Item-state signatures now also include every item dynamic property, adventure-mode can-destroy/can-place-on restrictions, item tags, keep-on-death and lock mode, alongside enchantments, durability, lore, custom name, amount and type.
 - These fields are read through documented stable ItemStack APIs. Any failed read still invalidates the signature and blocks stale-form writes or marks rollback verification as unconfirmed.
 - Corrected the enchantment form description so it no longer claims a generic fallback list is shown.
+- Runtime verification in Bedrock remains outstanding.
+
+
+## 0.1.21 totem lore capacity guard
+- Totem configuration now composes existing custom lore with VYRO's current lore before changing the item.
+- Existing VYRO and legacy VYRO lore lines are replaced, while unrelated custom lore is preserved.
+- If the combined lore would exceed Bedrock's documented 20-line / 50-character-per-line limits, the edit is rejected before the totem is changed. This avoids a failed lore write after configuration work has begun.
+- Added regression tests for custom-lore preservation, legacy-line replacement, and both documented limits.
 - Runtime verification in Bedrock remains outstanding.

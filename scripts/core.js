@@ -20,6 +20,8 @@ export function deserializeTotemConfig(value){if(typeof value!=="string"||!value
 export function isTotem(id){return id==="minecraft:totem_of_undying";}
 export function getEnchantLevel(value,max=255){const raw=typeof value==="number"?value:String(value).trim();const n=raw===""?NaN:Number(raw);return Number.isSafeInteger(n)&&n>=1&&n<=max?n:null;}
 export function totemLore(config){return ["§5VYRO · Настроенный тотем",...TOTEM_FIELDS.map(([key,label])=>`§7${label}: §f${config[key]}`)];}
+const LEGACY_TOTEM_LORE_PREFIXES=Object.freeze(["§7Защита:","§7Твёрдость брони:","§7Регенерация:","§7Доп. здоровье:","§7Скорость:","§7Прыгучесть:","§7Сопротивление отбрасыванию:","§7Защита от падения:","§7Защита от огня:"]);
+export function composeTotemLore(existing,config){if(!Array.isArray(existing)||existing.some(line=>typeof line!=="string"))return null;const preserved=existing.filter(line=>!line.startsWith("§5VYRO · Настроенный тотем")&&!TOTEM_FIELDS.some(([,label])=>line.startsWith("§7"+label+":"))&&!LEGACY_TOTEM_LORE_PREFIXES.some(prefix=>line.startsWith(prefix)));const combined=[...preserved,...totemLore(sanitizeTotemConfig(config))];if(combined.length>20||combined.some(line=>line.length>50))return null;return combined;}
 
 export function isWithinTickWindow(now,then,window=2){return Number.isInteger(now)&&Number.isInteger(then)&&Number.isInteger(window)&&window>=0&&now>=then&&now-then<=window;}
 
