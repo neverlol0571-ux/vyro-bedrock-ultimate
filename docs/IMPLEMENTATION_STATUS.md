@@ -72,3 +72,12 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Rollback writes fresh clones of the saved stacks and then reads every slot back to verify restoration, rather than treating successful setItem calls alone as proof.
 - Reward insertion errors and overflow still trigger rollback. If the restored inventory cannot be verified, the player receives an explicit critical warning to inspect their inventory.
 - This is best-effort transactional protection within Bedrock's inventory API; it is not a guarantee against engine-level failures or server interruption.
+
+
+## 0.1.14 totem stat semantics
+- Totem fields now use explicit per-stat ranges: speed supports -30..30; other effect stats accept 0..30 so unsupported negative inputs cannot silently appear to work.
+- Runtime potion-effect selection is centralized in the pure, unit-tested `getTotemEffectPlan` helper.
+- Armor and toughness remain a combined Resistance approximation, using the higher configured value; they are not independent native armor attributes.
+- Knockback resistance is explicitly labeled as stored-only because the stable player Script API does not expose a supported setter for that entity component. The UI now discloses this limitation.
+- Totem editor descriptions and lore labels identify the corresponding effects; stale previous lore labels are removed during updates.
+- Bedrock in-game validation remains outstanding.
