@@ -1,4 +1,4 @@
-# Implementation status · 0.1.7
+# Implementation status · 0.1.8
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -35,3 +35,9 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Before charging the player, the script verifies that the villager entity is still valid, remains registered, and still contains the exact selected offer. Stale forms cannot execute removed or changed offers.
 - Reward delivery no longer drops overflow into the world. The inventory is snapshotted, payment is removed, and the complete reward must fit; otherwise the operation aborts and attempts to restore the snapshot.
 - Rollback failures are reported distinctly instead of being silently presented as a successful restoration. This reduces item-loss/duplication risk, but engine/runtime failures still require in-game testing.
+
+
+## 0.1.8 input validation
+- Totem numeric settings now accept only whole numeric values; malformed suffixes and decimal values no longer silently truncate into a different setting. Valid values are still clamped to the supported −30…+30 range.
+- Enchantment levels now require a whole numeric value in the accepted range. Inputs such as `10abc` and `1.5` are rejected instead of being parsed as 10 and 1.
+- Added regression tests for malformed, decimal, whitespace-padded and valid numeric inputs.
