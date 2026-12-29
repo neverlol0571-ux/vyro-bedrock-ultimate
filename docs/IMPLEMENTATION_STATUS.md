@@ -1,4 +1,4 @@
-# Implementation status · 0.1.8
+# Implementation status · 0.1.9
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -41,3 +41,10 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Totem numeric settings now accept only whole numeric values; malformed suffixes and decimal values no longer silently truncate into a different setting. Valid values are still clamped to the supported −30…+30 range.
 - Enchantment levels now require a whole numeric value in the accepted range. Inputs such as `10abc` and `1.5` are rejected instead of being parsed as 10 and 1.
 - Added regression tests for malformed, decimal, whitespace-padded and valid numeric inputs.
+
+
+## 0.1.9 asynchronous UI and held-item safety
+- Revalidate player and VYRO trader entities after asynchronous form display before mutating trader data or completing a trade.
+- Trader management and trade menus now close safely if the villager is removed or unregistered while a form is open.
+- Totem and enchantment forms capture the selected inventory slot and an item-state signature; changes to the held item/slot while a form is open cancel the operation instead of writing to a stale slot reference.
+- These guards reduce stale-form and accidental-overwrite risks. Bedrock runtime behavior still requires in-game testing.
