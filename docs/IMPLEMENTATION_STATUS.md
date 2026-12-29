@@ -1,4 +1,4 @@
-# Implementation status · 0.1.13
+# Implementation status · 0.1.15
 ## Implemented foundation
 - Operator-only namespaced command registration and menu routing.
 - Defensive and utility enchantment UI; choices are filtered using the item's enchantment component. Minecraft still enforces actual level bounds and compatibility.
@@ -7,7 +7,7 @@
 - Custom villager registry: an operator can mark a nearby vanilla villager and create/delete offers using resource items present in the operator inventory.
 - Trader registration now saves the villager's previous name tag. The management menu can unregister a trader, restore that name tag, and clear its VYRO offer and marker properties.
 - Offer data is stored on the villager in dynamic properties and survives normal world saves. Offers have no use counter, cooldown, or stock depletion; each trade validates payment, consumes it, and gives the configured item.
-- Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails, the code attempts to remove any spawned remainder and restore the inventory snapshot before reporting a cancelled trade.
+- Trade payment uses a precomputed multi-slot removal plan and a cloned inventory snapshot. If delivery fails or returns an overflow remainder, the code attempts to restore the full inventory snapshot before reporting a cancelled trade.
 - Both the operator editor and player trade menu paginate, so long offer lists can be browsed and managed.
 - Players open a marked trader with two crouching interactions within one second. The one-second window is measured in 10-tick scheduler intervals, and expired player-villager interaction entries are periodically removed to keep the cache bounded.
 - CI syntax checks, unit tests and one .mcaddon package output.
@@ -33,7 +33,7 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 
 ## 0.1.7 trade transaction hardening
 - Before charging the player, the script verifies that the villager entity is still valid, remains registered, and still contains the exact selected offer. Stale forms cannot execute removed or changed offers.
-- Reward delivery no longer drops overflow into the world. The inventory is snapshotted, payment is removed, and the complete reward must fit; otherwise the operation aborts and attempts to restore the snapshot.
+- Reward delivery no longer drops overflow into the world. The inventory is snapshotted before payment removal. The complete reward must fit; otherwise the operation aborts and attempts to restore the snapshot.
 - Rollback failures are reported distinctly instead of being silently presented as a successful restoration. This reduces item-loss/duplication risk, but engine/runtime failures still require in-game testing.
 
 
@@ -81,3 +81,9 @@ Bedrock 1.26.70+, @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0. CI does 
 - Knockback resistance is explicitly labeled as stored-only because the stable player Script API does not expose a supported setter for that entity component. The UI now discloses this limitation.
 - Totem editor descriptions and lore labels identify the corresponding effects; stale previous lore labels are removed during updates.
 - Bedrock in-game validation remains outstanding.
+
+
+## 0.1.15 release metadata consistency
+- Updated the in-game information panel, package version, manifest header and both module versions to 0.1.15.
+- Corrected trade-system documentation to describe the actual rollback behavior: the implementation restores the pre-trade inventory snapshot; it does not separately remove a spawned remainder entity.
+- This is a metadata/documentation consistency pass. It does not replace Bedrock runtime validation.
